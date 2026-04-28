@@ -1,0 +1,52 @@
+:root {
+  --primary-color: #2B5E3A;
+  --primary-button-hover-bg-color: #234D30;
+  --accent-color: #A6D96A;
+  --font-family-heading: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background: #0F0F0F;
+}
+
+.code-section {
+  position: relative;
+}
+
+[data-landingsite-mobile-menu] {
+  transition: max-height 0.3s ease;
+  overflow: hidden;
+}
+
+/* Keep gallery images clean on GitHub Pages and prevent weird stretching */
+#gallery img {
+  max-height: 760px;
+  object-fit: contain;
+  background: #0F0F0F;
+}
+
+/* Hide browser/image selection artifacts and keep carousel smooth */
+[data-carousel-track],
+[data-services-carousel] {
+  will-change: transform;
+}
+
+/* Slight mobile fix for gallery padding from LandingSite export */
+@media (max-width: 640px) {
+  #gallery .px-20 {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  #gallery button[data-carousel-prev],
+  #gallery button[data-carousel-next] {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
